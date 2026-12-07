@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detailier Studio — Back-Office Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+Thai:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; background-color: #F4F2EE; color: #1E1E1C; }
+    .font-serif-brand { font-family: 'Cormorant Garamond', serif; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="bg-[#FAF9F6] border border-[#D8D2C7] max-w-md w-full p-8 rounded-sm shadow-sm space-y-6">
+      <div class="text-center">
+        <h1 class="font-serif-brand text-4xl text-[#1E1E1C]">Detailier</h1>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#9A7B56] mt-1">Studio Management Portal</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider mb-1">Admin Email</label>
+          <input type="email" id="login-email" required placeholder="contact@detailierstudio.com" class="w-full px-4 py-2.5 bg-white border border-[#D8D2C7] text-sm rounded-sm">
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 bg-white border border-[#D8D2C7] text-sm rounded-sm">
+        </div>
+        <button type="submit" class="w-full py-3 bg-[#1E1E1C] text-white text-sm font-medium hover:bg-[#9A7B56] transition rounded-sm">
+          เข้าสู่ระบบหลังบ้าน (Sign In)
+        </button>
+        <p id="login-error" class="text-xs text-red-600 text-center hidden"></p>
+      </form>
+      <div class="text-center pt-2">
+        <a href="/" class="text-xs text-[#9A7B56] hover:underline">← กลับหน้าเว็บไซต์หลัก</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SCREEN -->
+  <div id="dashboard-screen" class="hidden">
+    <!-- Top Bar -->
+    <header class="bg-[#1E1E1C] text-[#FAF9F6] px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="font-serif-brand text-2xl">Detailier Admin</span>
+        <span class="text-xs bg-[#9A7B56] px-2 py-0.5 rounded-sm">Bilingual CMS</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs">
+        <a href="/" target="_blank" class="hover:text-[#9A7B56]">ดูหน้าเว็บจริง ↗</a>
+        <button onclick="handleLogout()" class="px-3 py-1.5 border border-gray-600 rounded-sm hover:bg-gray-800">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 space-y-8">
+      <!-- Tabs -->
+      <div class="flex gap-3 border-b border-[#D8D2C7] pb-4">
+        <button onclick="switchTab('projects')" id="tab-projects" class="px-5 py-2.5 bg-[#1E1E1C] text-white text-sm font-medium rounded-sm">
+          จัดการผลงาน (Portfolio & Gallery)
+        </button>
+        <button onclick="switchTab('videos')" id="tab-videos" class="px-5 py-2.5 bg-[#FAF9F6] text-[#1E1E1C] border border-[#D8D2C7] text-sm font-medium rounded-sm">
+          จัดการคลังคลิป (Insights Videos)
+        </button>
+      </div>
+
+      <!-- SECTION 1: PORTFOLIO MANAGEMENT -->
+      <div id="section-projects" class="space-y-8">
+        <!-- Add New Project Form -->
+        <div class="bg-[#FAF9F6] border border-[#D8D2C7] p-6 md:p-8 rounded-sm">
+          <h2 class="text-lg font-semibold mb-4 text-[#1E1E1C]">+ เพิ่มผลงานใหม่ (รองรับ 2 ภาษา และอัปโหลดหลายรูป)</h2>
+          <form id="project-form" onsubmit="saveProject(event)" class="space-y-5 text-sm">
+            <div class="grid md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">หมวดหมู่ (Category)</label>
+                <select id="p-cat" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+                  <option value="residential">ที่พักอาศัย (Residential)</option>
+                  <option value="commercial">เชิงพาณิชย์ & สปา (Commercial)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">ขนาดพื้นที่ (เช่น 240 SQ.M.)</label>
+                <input type="text" id="p-area" placeholder="240 SQ.M." class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">ขอบเขตงาน (เช่น 3D + SHOP DRAWING + BOQ)</label>
+                <input type="text" id="p-scope" placeholder="3D + SHOP DRAWING + BOQ" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">ชื่อโปรเจกต์ (ภาษาไทย) *</label>
+                <input type="text" id="p-title-th" required placeholder="เช่น บ้านพักอาศัยสไตล์ Modern Minimal บางนา" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Project Title (English) *</label>
+                <input type="text" id="p-title-en" required placeholder="e.g. Modern Minimal Private Residence" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">รายละเอียดแนวคิด (ภาษาไทย)</label>
+                <textarea id="p-desc-th" rows="3" placeholder="อธิบายวัสดุ โทนสี และจุดเด่นของงาน..." class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Project Description (English)</label>
+                <textarea id="p-desc-en" rows="3" placeholder="Describe materials, palette, and design highlights..." class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm"></textarea>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 bg-[#EAE6DF]/60 p-4 rounded-sm border border-[#D8D2C7]">
+              <div>
+                <label class="block text-xs font-semibold mb-1">1. รูปหน้าปกหลัก (Cover Image - เลือก 1 รูป) *</label>
+                <input type="file" id="p-cover-file" accept="image/*" required class="text-xs w-full">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">2. รูปแกลเลอรีย่อย (เลือกได้หลายรูปพร้อมกัน ไม่จำกัด)</label>
+                <input type="file" id="p-gallery-files" accept="image/*" multiple class="text-xs w-full">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-project" class="px-6 py-3 bg-[#9A7B56] text-white font-medium rounded-sm hover:bg-[#7A5F3E] transition">
+              อัปโหลดรูปภาพและบันทึกผลงาน
+            </button>
+          </form>
+        </div>
+
+        <!-- Existing Projects List -->
+        <div class="bg-[#FAF9F6] border border-[#D8D2C7] p-6 rounded-sm">
+          <h3 class="text-base font-semibold mb-4">รายการผลงานทั้งหมดในระบบ (กดซ่อน/แสดง หรือ ลบได้ทันที)</h3>
+          <div id="admin-projects-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: VIDEOS MANAGEMENT -->
+      <div id="section-videos" class="hidden space-y-8">
+        <div class="bg-[#FAF9F6] border border-[#D8D2C7] p-6 md:p-8 rounded-sm">
+          <h2 class="text-lg font-semibold mb-4">+ เพิ่มคลิปวิดีโอความรู้ใหม่ (2 ภาษา)</h2>
+          <form id="video-form" onsubmit="saveVideo(event)" class="space-y-4 text-sm">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
+                <select id="v-cat" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+                  <option value="boq">BOQ & งบประมาณ</option>
+                  <option value="design">Design & Space</option>
+                  <option value="material">วัสดุ & ดีเทล</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">ลิงก์ YouTube (URL) *</label>
+                <input type="text" id="v-url" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">หัวข้อคลิป (ภาษาไทย) *</label>
+                <input type="text" id="v-title-th" required class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Video Title (English) *</label>
+                <input type="text" id="v-title-en" required class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm">
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1">สรุปเนื้อหา (ภาษาไทย)</label>
+                <textarea id="v-desc-th" rows="2" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1">Summary (English)</label>
+                <textarea id="v-desc-en" rows="2" class="w-full px-3 py-2 bg-white border border-[#D8D2C7] rounded-sm"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-3 bg-[#9A7B56] text-white font-medium rounded-sm hover:bg-[#7A5F3E]">
+              บันทึกคลิปลงหน้าเว็บ
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-[#FAF9F6] border border-[#D8D2C7] p-6 rounded-sm">
+          <h3 class="text-base font-semibold mb-4">รายการคลิปทั้งหมดในระบบ</h3>
+          <div id="admin-videos-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://llonrwmoeqypexkeycjs.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_ndZD5kycH1vf3T_dc7uYAQ_mdlFp13G';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Check Auth Session on Load
+    async function checkSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard-screen').classList.remove('hidden');
+        loadAdminData();
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง: ' + error.message;
+        errEl.classList.remove('hidden');
+      } else {
+        checkSession();
+      }
+    }
+
+    async function handleLogout() {
+      await supabaseClient.auth.signOut();
+      location.reload();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('section-projects').classList.toggle('hidden', tab !== 'projects');
+      document.getElementById('section-videos').classList.toggle('hidden', tab !== 'videos');
+      document.getElementById('tab-projects').className = tab === 'projects' ? 'px-5 py-2.5 bg-[#1E1E1C] text-white text-sm font-medium rounded-sm' : 'px-5 py-2.5 bg-[#FAF9F6] text-[#1E1E1C] border border-[#D8D2C7] text-sm font-medium rounded-sm';
+      document.getElementById('tab-videos').className = tab === 'videos' ? 'px-5 py-2.5 bg-[#1E1E1C] text-white text-sm font-medium rounded-sm' : 'px-5 py-2.5 bg-[#FAF9F6] text-[#1E1E1C] border border-[#D8D2C7] text-sm font-medium rounded-sm';
+    }
+
+    // Upload single file to Supabase Storage 'portfolio'
+    async function uploadImage(file) {
+      const ext = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
+      const { error } = await supabaseClient.storage.from('portfolio').upload(fileName, file);
+      if (error) throw error;
+      const { data } = supabaseClient.storage.from('portfolio').getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    async function saveProject(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-project');
+      btn.disabled = true;
+      btn.textContent = 'กำลังอัปโหลดรูปภาพและบันทึกข้อมูล...';
+
+      try {
+        const coverFile = document.getElementById('p-cover-file').files[0];
+        const galleryFiles = document.getElementById('p-gallery-files').files;
+
+        const coverUrl = await uploadImage(coverFile);
+        const galleryUrls = [coverUrl];
+
+        for (let i = 0; i < galleryFiles.length; i++) {
+          const url = await uploadImage(galleryFiles[i]);
+          galleryUrls.push(url);
+        }
+
+        const { error } = await supabaseClient.from('projects').insert([{
+          category: document.getElementById('p-cat').value,
+          area_sqm: document.getElementById('p-area').value,
+          scope: document.getElementById('p-scope').value,
+          title_th: document.getElementById('p-title-th').value,
+          title_en: document.getElementById('p-title-en').value,
+          desc_th: document.getElementById('p-desc-th').value,
+          desc_en: document.getElementById('p-desc-en').value,
+          cover_url: coverUrl,
+          gallery_urls: galleryUrls,
+          is_published: true
+        }]);
+
+        if (error) throw error;
+        alert('บันทึกผลงานเรียบร้อยแล้ว!');
+        document.getElementById('project-form').reset();
+        loadAdminData();
+      } catch (err) {
+        alert('เกิดข้อผิดพลาด: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'อัปโหลดรูปภาพและบันทึกผลงาน';
+      }
+    }
+
+    async function toggleProjectStatus(id, currentStatus) {
+      await supabaseClient.from('projects').update({ is_published: !currentStatus }).eq('id', id);
+      loadAdminData();
+    }
+
+    async function deleteProject(id) {
+      if (!confirm('ยืนยันการลบผลงานชิ้นนี้ออกจากระบบถาวร?')) return;
+      await supabaseClient.from('projects').delete().eq('id', id);
+      loadAdminData();
+    }
+
+    function extractYouTubeID(url) {
+      const match = url.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/);
+      return (match && match[2].length === 11) ? match[2] : url;
+    }
+
+    async function saveVideo(e) {
+      e.preventDefault();
+      const { error } = await supabaseClient.from('videos').insert([{
+        category: document.getElementById('v-cat').value,
+        youtube_id: extractYouTubeID(document.getElementById('v-url').value.trim()),
+        title_th: document.getElementById('v-title-th').value,
+        title_en: document.getElementById('v-title-en').value,
+        desc_th: document.getElementById('v-desc-th').value,
+        desc_en: document.getElementById('v-desc-en').value,
+        is_published: true
+      }]);
+      if (error) alert('Error: ' + error.message);
+      else {
+        alert('เพิ่มคลิปเรียบร้อยแล้ว!');
+        document.getElementById('video-form').reset();
+        loadAdminData();
+      }
+    }
+
+    async function toggleVideoStatus(id, currentStatus) {
+      await supabaseClient.from('videos').update({ is_published: !currentStatus }).eq('id', id);
+      loadAdminData();
+    }
+
+    async function deleteVideo(id) {
+      if (!confirm('ยืนยันการลบคลิปนี้?')) return;
+      await supabaseClient.from('videos').delete().eq('id', id);
+      loadAdminData();
+    }
+
+    async function loadAdminData() {
+      const { data: projects } = await supabaseClient.from('projects').select('*').order('created_at', { ascending: false });
+      const pList = document.getElementById('admin-projects-list');
+      pList.innerHTML = (projects || []).map(p => `
+        <div class="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white border border-[#D8D2C7] rounded-sm gap-4">
+          <div class="flex items-center gap-4">
+            <img src="${p.cover_url}" class="w-16 h-12 object-cover rounded-sm">
+            <div>
+              <span class="text-xs px-2 py-0.5 rounded-sm ${p.is_published ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">
+                ${p.is_published ? 'กำลังแสดงผล' : 'ซ่อนอยู่'}
+              </span>
+              <h4 class="font-medium text-sm mt-1">${p.title_th} / ${p.title_en}</h4>
+              <p class="text-xs text-gray-500">${p.category} • รูปภาพทั้งหมด ${(p.gallery_urls || []).length} รูป</p>
+            </div>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="toggleProjectStatus(${p.id}, ${p.is_published})" class="px-3 py-1.5 border border-gray-300 rounded-sm hover:bg-gray-100">
+              ${p.is_published ? 'ซ่อนผลงาน' : 'เปิดแสดงผล'}
+            </button>
+            <button onclick="deleteProject(${p.id})" class="px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded-sm hover:bg-red-100">
+              ลบ
+            </button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-500">ยังไม่มีรายการผลงานในฐานข้อมูล</p>';
+
+      const { data: videos } = await supabaseClient.from('videos').select('*').order('created_at', { ascending: false });
+      const vList = document.getElementById('admin-videos-list');
+      vList.innerHTML = (videos || []).map(v => `
+        <div class="flex flex-col md:flex-row md:items-center justify-between p-4 bg-white border border-[#D8D2C7] rounded-sm gap-4">
+          <div>
+            <span class="text-xs px-2 py-0.5 rounded-sm ${v.is_published ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'}">
+              ${v.is_published ? 'กำลังแสดงผล' : 'ซ่อนอยู่'}
+            </span>
+            <h4 class="font-medium text-sm mt-1">${v.title_th} / ${v.title_en}</h4>
+            <p class="text-xs text-gray-500">หมวด: ${v.category} • YouTube ID: ${v.youtube_id}</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="toggleVideoStatus(${v.id}, ${v.is_published})" class="px-3 py-1.5 border border-gray-300 rounded-sm hover:bg-gray-100">
+              ${v.is_published ? 'ซ่อนคลิป' : 'เปิดแสดงผล'}
+            </button>
+            <button onclick="deleteVideo(${v.id})" class="px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded-sm hover:bg-red-100">
+              ลบ
+            </button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-500">ยังไม่มีรายการคลิปในฐานข้อมูล</p>';
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
