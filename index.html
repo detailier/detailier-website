@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detailier — Interior Atelier & Bespoke Fit-in</title>
+  <meta name="description" content="Detailier Interior Atelier & Bespoke Fit-in สตูดิโอออกแบบตกแต่งภายในสไตล์ Modern Minimal & Luxury Minimal พร้อมถอดแบบคำนวณราคา BOQ แม่นยำ">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            greige: {
+              50: '#FAF9F6',
+              100: '#F4F2EE',
+              200: '#EAE6DF',
+              300: '#D8D2C7',
+              400: '#B5ADA0',
+              800: '#2C2B29',
+              900: '#1E1E1C',
+            },
+            oak: {
+              DEFAULT: '#9A7B56',
+              light: '#B69872',
+              dark: '#7A5F3E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E1E1C;
+    }
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-oak selection:text-white">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-greige-200">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#home" class="flex flex-col">
+        <span class="font-serif text-3xl font-semibold tracking-tight text-greige-900 leading-none">Detailier</span>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-oak mt-1">Interior Atelier</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-greige-800">
+        <a href="#portfolio" class="hover:text-oak transition">ผลงานออกแบบ</a>
+        <a href="#services" class="hover:text-oak transition">บริการและอัตราค่าบริการ</a>
+        <a href="#insights" class="hover:text-oak transition">คลังความรู้ & คลิป</a>
+        <a href="#contact" class="px-5 py-2.5 bg-greige-900 text-greige-50 hover:bg-oak transition rounded-sm">ประเมินราคา</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-greige-900 focus:outline-none" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-greige-50 border-b border-greige-200 px-6 py-4 space-y-3 text-sm">
+      <a href="#portfolio" class="block py-2 text-greige-800">ผลงานออกแบบ</a>
+      <a href="#services" class="block py-2 text-greige-800">บริการและอัตราค่าบริการ</a>
+      <a href="#insights" class="block py-2 text-greige-800">คลังความรู้ & คลิป</a>
+      <a href="#contact" class="block py-2 font-medium text-oak">ติดต่อประเมินราคา</a>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-6 space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-oak font-medium">Interior Atelier & Bespoke Fit-in</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-semibold text-greige-900 leading-[1.15]">
+          Design with Precision.<br>
+          <span class="text-oak italic font-normal">Built for Real Budget.</span>
+        </h1>
+        <p class="text-greige-800/80 text-base md:text-lg leading-relaxed font-light">
+          งานออกแบบตกแต่งภายในสไตล์ Modern Minimal และ Luxury Minimal ที่คิดเผื่อการผลิตจริงทุกตารางนิ้ว พร้อมแบบขยาย Shop Drawing และตารางถอดปริมาณงาน (BOQ) ที่แม่นยำ โปร่งใส คุมงบได้จริงตั้งแต่วันแรก
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a href="#contact" class="px-7 py-3.5 bg-greige-900 text-greige-50 text-sm font-medium hover:bg-oak transition rounded-sm">
+            ขอใบเสนอราคาออกแบบ
+          </a>
+          <a href="#portfolio" class="px-7 py-3.5 border border-greige-300 text-greige-900 text-sm font-medium hover:border-greige-900 transition rounded-sm">
+            ชมผลงานและรายละเอียดแบบ
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-6">
+        <div class="relative aspect-[4/3] bg-greige-200 overflow-hidden rounded-sm shadow-sm">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Warm Greige Minimal Interior" class="w-full h-full object-cover">
+          <div class="absolute bottom-4 left-4 right-4 bg-greige-50/90 backdrop-blur-sm p-4 border border-greige-200 flex justify-between items-center text-xs">
+            <div>
+              <span class="text-oak font-medium uppercase tracking-wider block">Signature Palette</span>
+              <span class="text-greige-900">Warm Greige • Light Knotless Oak • Fluted Glass</span>
+            </div>
+            <span class="font-serif italic text-sm text-greige-800">Detailier Studio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Value Proposition -->
+    <div class="max-w-6xl mx-auto mt-20 pt-12 border-t border-greige-200 grid md:grid-cols-3 gap-8">
+      <div class="space-y-2">
+        <span class="font-serif text-2xl text-oak">01.</span>
+        <h3 class="text-lg font-medium text-greige-900">Aesthetic & Space Planning</h3>
+        <p class="text-sm text-greige-800/75 leading-relaxed font-light">
+          จัดวางผังพื้นที่ให้สอดคล้องกับพฤติกรรมการใช้งานจริง คุมโทนแสงและวัสดุให้ดูอบอุ่นเหนือกาลเวลา ไม่ตกยุค
+        </p>
+      </div>
+      <div class="space-y-2">
+        <span class="font-serif text-2xl text-oak">02.</span>
+        <h3 class="text-lg font-medium text-greige-900">Construction-Ready Drawings</h3>
+        <p class="text-sm text-greige-800/75 leading-relaxed font-light">
+          แบบขยายสถาปัตยกรรมภายใน (Shop Drawing) ระบุระยะ วัสดุ และรอยต่อละเอียด ช่างหน้างานอ่านเข้าใจง่าย ลดปัญหาแก้หน้างาน
+        </p>
+      </div>
+      <div class="space-y-2">
+        <span class="font-serif text-2xl text-oak">03.</span>
+        <h3 class="text-lg font-medium text-greige-900">Transparent BOQ Estimation</h3>
+        <p class="text-sm text-greige-800/75 leading-relaxed font-light">
+          ถอดปริมาณวัสดุและราคากลางแยกหมวดงานชัดเจน ช่วยให้คุณนำไปเปรียบเทียบผู้รับเหมาได้อย่างมั่นใจ หมดกังวลงบบานปลาย
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Portfolio Section -->
+  <section id="portfolio" class="py-20 bg-greige-100 px-6 border-y border-greige-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-oak font-medium mb-2">Selected Works</p>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-greige-900">ผลงานออกแบบและงานถอดแบบ</h2>
+        </div>
+        <div class="flex gap-2 text-xs">
+          <button onclick="filterPortfolio('all')" class="port-filter active px-4 py-2 bg-greige-900 text-white rounded-sm">ทั้งหมด</button>
+          <button onclick="filterPortfolio('residential')" class="port-filter px-4 py-2 bg-greige-50 text-greige-800 border border-greige-200 rounded-sm">ที่พักอาศัย</button>
+          <button onclick="filterPortfolio('commercial')" class="port-filter px-4 py-2 bg-greige-50 text-greige-800 border border-greige-200 rounded-sm">เชิงพาณิชย์ & สปา</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="grid md:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <article class="port-item residential bg-greige-50 border border-greige-200 rounded-sm overflow-hidden group">
+          <div class="aspect-[4/3] overflow-hidden bg-greige-200">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Private Residence Bangkok" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-6 space-y-2">
+            <div class="flex justify-between items-center text-xs text-oak">
+              <span>RESIDENTIAL • 240 SQ.M.</span>
+              <span>3D + SHOP DRAWING + BOQ</span>
+            </div>
+            <h3 class="text-lg font-medium text-greige-900">Warm Greige Private Residence</h3>
+            <p class="text-sm text-greige-800/75 font-light leading-relaxed">
+              ออกแบบบ้านพักอาศัย 3 ห้องนอน พร้อมห้องสันทนาการ เน้นงานไม้โอ๊คไร้ตา ผนังสี Warm Greige และระบบไฟซ่อนฝ้า
+            </p>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="port-item commercial bg-greige-50 border border-greige-200 rounded-sm overflow-hidden group">
+          <div class="aspect-[4/3] overflow-hidden bg-greige-200">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Wellness Spa Bangkok" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-6 space-y-2">
+            <div class="flex justify-between items-center text-xs text-oak">
+              <span>WELLNESS & SPA • 180 SQ.M.</span>
+              <span>FULL DESIGN & BOQ</span>
+            </div>
+            <h3 class="text-lg font-medium text-greige-900">Serene Urban Spa & Massage</h3>
+            <p class="text-sm text-greige-800/75 font-light leading-relaxed">
+              ออกแบบพื้นที่ต้อนรับและห้องทรีตเมนต์ส่วนตัว ใช้กระจกลอนและเส้นสายสแตนเลสสีทองปัดด้านเพื่อความผ่อนคลาย
+            </p>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="port-item commercial bg-greige-50 border border-greige-200 rounded-sm overflow-hidden group">
+          <div class="aspect-[4/3] overflow-hidden bg-greige-200">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Modern Office & Clubhouse" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-6 space-y-2">
+            <div class="flex justify-between items-center text-xs text-oak">
+              <span>OFFICE & CLUBHOUSE • 300 SQ.M.</span>
+              <span>DESIGN & QUANTITY TAKEOFF</span>
+            </div>
+            <h3 class="text-lg font-medium text-greige-900">Minimalist Executive Office</h3>
+            <p class="text-sm text-greige-800/75 font-light leading-relaxed">
+              วางผังพื้นที่ทำงานและห้องรับรองผู้บริหาร พร้อมถอดรายการวัสดุและ BOQ ครบทั้ง 10 หมวดงานเพื่อคุมงบก่อสร้าง
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Services & Rates Section -->
+  <section id="services" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs uppercase tracking-[0.25em] text-oak font-medium mb-2">Services & Standard Rates</p>
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-greige-900 mb-4">บริการออกแบบและประมาณราคา</h2>
+        <p class="text-sm md:text-base text-greige-800/75 font-light">
+          เราแยกค่าบริการออกแบบออกจากงานรับเหมาอย่างชัดเจน เพื่อให้คุณได้รับแบบที่มีมาตรฐานสูงสุดและอิสระในการเลือกผู้รับเหมา
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Service 1: Full Design & BOQ -->
+        <div class="bg-greige-100 border border-greige-200 p-8 md:p-10 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-xs uppercase tracking-widest text-oak font-semibold">Package 01 • Recommended</span>
+              <span class="px-3 py-1 bg-greige-900 text-greige-50 text-xs rounded-sm">ครบจบพร้อมก่อสร้าง</span>
+            </div>
+            <h3 class="text-2xl font-serif font-semibold text-greige-900 mb-2">Full Interior Design & BOQ</h3>
+            <div class="my-6 pb-6 border-b border-greige-300">
+              <span id="display-rate" class="text-3xl md:text-4xl font-semibold text-greige-900">1,200</span>
+              <span class="text-sm text-greige-800/80"> บาท / ตร.ม.</span>
+              <p class="text-xs text-oak mt-1">*ค่าบริการขั้นต่ำ 36,000 บาท (สำหรับพื้นที่ไม่เกิน 30 ตร.ม.)</p>
+            </div>
+            <ul class="space-y-3 text-sm text-greige-800 font-light">
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Space Planning & Furniture Layout:</strong> วางผังจัดวางฟังก์ชันการใช้งาน</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>3D Perspective Rendering:</strong> ภาพเสมือนจริงครบทุกมุมมองหลัก</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Construction & Shop Drawings:</strong> แบบขยายงานบิวต์อิน ฝ้า พื้น ผนัง และระบบไฟ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Material Specification Board:</strong> รายการระบุรหัสสีและวัสดุจริง</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Detailed BOQ:</strong> ตารางถอดปริมาณวัสดุและราคากลางครบทุกหมวดงาน</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-greige-200">
+            <a href="#contact" class="block w-full py-3.5 text-center bg-greige-900 text-greige-50 text-sm font-medium hover:bg-oak transition rounded-sm">
+              สอบถามคิวงานและประเมินพื้นที่
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 2: Standalone BOQ & Consulting -->
+        <div class="bg-greige-50 border border-greige-200 p-8 md:p-10 rounded-sm flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start mb-4">
+              <span class="text-xs uppercase tracking-widest text-oak font-semibold">Package 02 • Technical</span>
+              <span class="px-3 py-1 bg-greige-200 text-greige-900 text-xs rounded-sm">บริการเฉพาะทาง</span>
+            </div>
+            <h3 class="text-2xl font-serif font-semibold text-greige-900 mb-2">BOQ Estimation & Consulting</h3>
+            <div class="my-6 pb-6 border-b border-greige-200">
+              <span class="text-3xl md:text-4xl font-semibold text-greige-900">ประเมินตามสโคป</span>
+              <p class="text-xs text-greige-800/70 mt-1">*คิดตามขนาดพื้นที่และความซับซ้อนของแบบ</p>
+            </div>
+            <ul class="space-y-3 text-sm text-greige-800 font-light">
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Quantity Takeoff (BOQ):</strong> บริการถอดปริมาณงานจากแบบ CAD / PDF แยกหมวดงาน A–J อย่างละเอียด</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Quotation Audit:</strong> ตรวจสอบและเปรียบเทียบใบเสนอราคาผู้รับเหมาให้เจ้าของโครงการ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-oak font-bold">✓</span>
+                <span><strong>Site Inspection / Consulting:</strong> บริการให้คำปรึกษาและตรวจความถูกต้องหน้างาน (คิดแยกจากค่าออกแบบ)</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-greige-200">
+            <a href="#contact" class="block w-full py-3.5 text-center border border-greige-900 text-greige-900 text-sm font-medium hover:bg-greige-900 hover:text-white transition rounded-sm">
+              ส่งแบบเพื่อประเมินค่าถอด BOQ
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design Process -->
+      <div class="mt-16 bg-greige-100 border border-greige-200 p-8 rounded-sm">
+        <h4 class="text-sm uppercase tracking-widest text-oak font-semibold mb-6">ขั้นตอนการทำงาน (Work Process & Payment Terms)</h4>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-sm">
+          <div>
+            <span class="text-xs text-oak block mb-1">Step 01</span>
+            <p class="font-medium text-greige-900">Brief & Site Survey</p>
+            <p class="text-xs text-greige-800/75 font-light mt-1">รับความต้องการ สำรวจพื้นที่จริง และเสนอราคา (มัดจำงวดที่ 1: 30%)</p>
+          </div>
+          <div>
+            <span class="text-xs text-oak block mb-1">Step 02</span>
+            <p class="font-medium text-greige-900">Layout & Moodboard</p>
+            <p class="text-xs text-greige-800/75 font-light mt-1">วางผังเฟอร์นิเจอร์และคุมโทนวัสดุให้ลงตัว</p>
+          </div>
+          <div>
+            <span class="text-xs text-oak block mb-1">Step 03</span>
+            <p class="font-medium text-greige-900">3D Perspective</p>
+            <p class="text-xs text-greige-800/75 font-light mt-1">ขึ้นภาพ 3 มิติเสมือนจริง ปรับแก้ตามเงื่อนไข (ชำระงวดที่ 2: 40%)</p>
+          </div>
+          <div>
+            <span class="text-xs text-oak block mb-1">Step 04</span>
+            <p class="font-medium text-greige-900">Shop Drawing</p>
+            <p class="text-xs text-greige-800/75 font-light mt-1">เขียนแบบก่อสร้างและแบบขยายเฟอร์นิเจอร์ละเอียด</p>
+          </div>
+          <div>
+            <span class="text-xs text-oak block mb-1">Step 05</span>
+            <p class="font-medium text-greige-900">Final BOQ Handover</p>
+            <p class="text-xs text-greige-800/75 font-light mt-1">ส่งมอบชุดแบบสมบูรณ์พร้อมตาราง BOQ (ชำระงวดที่ 3: 30%)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Insights / Video Content Hub Section -->
+  <section id="insights" class="py-20 bg-greige-100 px-6 border-y border-greige-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.25em] text-oak font-medium mb-2">Detailier Journal & Video Archive</p>
+          <h2 class="text-3xl md:text-4xl font-serif font-semibold text-greige-900">คลังความรู้และคลิปการออกแบบ</h2>
+          <p class="text-sm text-greige-800/75 font-light mt-2">รวบรวมเนื้อหาเจาะลึกเรื่องการวางผัง วัสดุ และการควบคุมงบประมาณ BOQ จากทุกช่องทางของ Detailier</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="filterVideos('all')" class="vid-filter active px-4 py-2 bg-greige-900 text-white rounded-sm">ทั้งหมด</button>
+          <button onclick="filterVideos('design')" class="vid-filter px-4 py-2 bg-greige-50 text-greige-800 border border-greige-200 rounded-sm">Design & Space</button>
+          <button onclick="filterVideos('boq')" class="vid-filter px-4 py-2 bg-greige-50 text-greige-800 border border-greige-200 rounded-sm">BOQ & งบประมาณ</button>
+          <button onclick="filterVideos('material')" class="vid-filter px-4 py-2 bg-greige-50 text-greige-800 border border-greige-200 rounded-sm">วัสดุ & ดีเทล</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Video Grid -->
+      <div id="video-grid" class="grid md:grid-cols-3 gap-8">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact & Inquiry Form Section -->
+  <section id="contact" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12">
+      <div class="md:col-span-5 space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-oak font-medium">Start Your Project</p>
+        <h2 class="text-3xl md:text-4xl font-serif font-semibold text-greige-900">ปรึกษาและประเมินราคาออกแบบ</h2>
+        <p class="text-sm text-greige-800/80 font-light leading-relaxed">
+          แจ้งรายละเอียดพื้นที่ ขนาดตารางเมตร และสไตล์ที่ต้องการ ทีมงาน Detailier จะติดต่อกลับพร้อมข้อเสนอและแนวทางการทำงานที่เหมาะสมที่สุดสำหรับคุณ
+        </p>
+
+        <div class="pt-4 space-y-4 text-sm border-t border-greige-200">
+          <div>
+            <span class="text-xs text-oak uppercase tracking-wider block">Email</span>
+            <a href="mailto:contact@detailierstudio.com" class="font-medium text-greige-900 hover:text-oak">contact@detailierstudio.com</a>
+          </div>
+          <div>
+            <span class="text-xs text-oak uppercase tracking-wider block">Studio Location</span>
+            <span class="text-greige-800 font-light">Bangkok, Thailand (ให้บริการออกแบบและถอดแบบทั่วประเทศ)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 bg-greige-100 border border-greige-200 p-8 md:p-10 rounded-sm">
+        <form id="inquiry-form" onsubmit="handleInquiry(event)" class="space-y-5">
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-greige-800 mb-2">ชื่อ-นามสกุล *</label>
+              <input type="text" id="cust-name" required placeholder="ระบุชื่อของคุณ" class="w-full px-4 py-3 bg-greige-50 border border-greige-300 text-sm focus:outline-none focus:border-oak rounded-sm">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-greige-800 mb-2">เบอร์โทรศัพท์ / LINE ID *</label>
+              <input type="text" id="cust-contact" required placeholder="08X-XXX-XXXX หรือ LINE ID" class="w-full px-4 py-3 bg-greige-50 border border-greige-300 text-sm focus:outline-none focus:border-oak rounded-sm">
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-greige-800 mb-2">ประเภทบริการ</label>
+              <select id="cust-service" class="w-full px-4 py-3 bg-greige-50 border border-greige-300 text-sm focus:outline-none focus:border-oak rounded-sm">
+                <option value="Full Interior Design & BOQ">ออกแบบตกแต่งภายใน + BOQ (1,200 บ./ตร.ม.)</option>
+                <option value="BOQ Estimation Only">จ้างถอดแบบคำนวณราคา BOQ อย่างเดียว</option>
+                <option value="Consulting / Inspection">ที่ปรึกษาและตรวจรับงานหน้างาน</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-greige-800 mb-2">ขนาดพื้นที่โดยประมาณ (ตร.ม.)</label>
+              <input type="number" id="cust-sqm" placeholder="เช่น 120" class="w-full px-4 py-3 bg-greige-50 border border-greige-300 text-sm focus:outline-none focus:border-oak rounded-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-greige-800 mb-2">รายละเอียดเพิ่มเติม / ทำเลที่ตั้ง</label>
+            <textarea id="cust-detail" rows="3" placeholder="เช่น บ้านเดี่ยว 2 ชั้น ย่านบางนา ต้องการสไตล์ Modern Minimal..." class="w-full px-4 py-3 bg-greige-50 border border-greige-300 text-sm focus:outline-none focus:border-oak rounded-sm"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-greige-900 text-greige-50 text-sm font-medium hover:bg-oak transition rounded-sm">
+            ส่งข้อมูลประเมินราคาไปยัง contact@detailierstudio.com
+          </button>
+          <p id="form-feedback" class="hidden text-xs text-center text-oak font-medium pt-2"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-greige-900 text-greige-300 py-12 px-6 text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <span class="font-serif text-2xl text-greige-50 tracking-tight">Detailier</span>
+        <span class="text-xs text-greige-400 block mt-1">© 2026 Detailier Studio. All rights reserved.</span>
+      </div>
+      <div class="flex gap-6 text-xs text-greige-400">
+        <a href="#home" class="hover:text-white">Home</a>
+        <a href="#portfolio" class="hover:text-white">Portfolio</a>
+        <a href="#services" class="hover:text-white">Services</a>
+        <a href="#insights" class="hover:text-white">Insights</a>
+        <a href="mailto:contact@detailierstudio.com" class="hover:text-white">contact@detailierstudio.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Owner Admin Button (จัดการคลิป & ราคาได้เองบนเบราว์เซอร์) -->
+  <button onclick="toggleAdminModal()" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 bg-greige-900/90 text-greige-50 text-xs border border-greige-700 hover:bg-oak transition rounded-full shadow-lg flex items-center gap-2">
+    <span>⚙ จัดการเนื้อหา (Admin)</span>
+  </button>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-greige-50 border border-greige-300 max-w-lg w-full p-6 rounded-sm shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-greige-200 pb-3">
+        <h3 class="font-semibold text-greige-900">จัดการคลังคลิปคอนเทนต์ (Content Hub)</h3>
+        <button onclick="toggleAdminModal()" class="text-greige-500 hover:text-greige-900">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <p class="text-greige-800/80">เพิ่มคลิปจาก YouTube (วางลิงก์ YouTube หรือ Video ID) เพื่อเก็บสำรองไว้ในหน้าเว็บ:</p>
+        <div>
+          <label class="block font-medium mb-1">หัวข้อคลิป / บทความ</label>
+          <input type="text" id="new-vid-title" placeholder="เช่น 5 จุดเช็กใบเสนอราคา BOQ ก่อนเซ็นสัญญา" class="w-full px-3 py-2 border border-greige-300 rounded-sm">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">หมวดหมู่</label>
+          <select id="new-vid-cat" class="w-full px-3 py-2 border border-greige-300 rounded-sm">
+            <option value="boq">BOQ & งบประมาณ</option>
+            <option value="design">Design & Space</option>
+            <option value="material">วัสดุ & ดีเทล</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">ลิงก์ YouTube (URL)</label>
+          <input type="text" id="new-vid-url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 border border-greige-300 rounded-sm">
+        </div>
+        <div>
+          <label class="block font-medium mb-1">สรุปใจความสำคัญ (สำหรับ SEO)</label>
+          <textarea id="new-vid-desc" rows="2" placeholder="สรุปสั้นๆ 2-3 บรรทัด..." class="w-full px-3 py-2 border border-greige-300 rounded-sm"></textarea>
+        </div>
+        <button onclick="addNewVideo()" class="w-full py-2.5 bg-oak text-white font-medium rounded-sm hover:bg-oak-dark">
+          + เพิ่มคลิปลงหน้าเว็บทันที
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Portfolio Filter
+    function filterPortfolio(category) {
+      document.querySelectorAll('.port-filter').forEach(btn => {
+        btn.classList.remove('bg-greige-900', 'text-white');
+        btn.classList.add('bg-greige-50', 'text-greige-800');
+      });
+      event.target.classList.remove('bg-greige-50', 'text-greige-800');
+      event.target.classList.add('bg-greige-900', 'text-white');
+
+      document.querySelectorAll('.port-item').forEach(item => {
+        if (category === 'all' || item.classList.contains(category)) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // Default Videos Data (คลังคลิปเริ่มต้น)
+    const defaultVideos = [
+      {
+        id: 1,
+        category: 'boq',
+        catLabel: 'BOQ & งบประมาณ',
+        title: 'วิธีอ่านตาราง BOQ งานตกแต่งภายใน ไม่ให้งบบานปลาย',
+        desc: 'เจาะลึกโครงสร้างราคากลาง ค่าวัสดุ และค่าแรง แยกหมวดงานชัดเจนก่อนตัดสินใจจ้างผู้รับเหมา',
+        youtubeId: 'dQw4w9WgXcQ' // แทนที่ด้วย ID คลิปจริงของคุณในภายหลัง
+      },
+      {
+        id: 2,
+        category: 'design',
+        catLabel: 'Design & Space',
+        title: 'จัดวางฟังก์ชันห้องสไตล์ Modern Minimal ให้โปร่งและใช้งานได้จริง',
+        desc: 'เทคนิคการแบ่งสัดส่วนพื้นที่ การซ่อนงานระบบ และการจัดแสง Warm Light เพื่อบรรยากาศที่อบอุ่น',
+        youtubeId: 'dQw4w9WgXcQ'
+      },
+      {
+        id: 3,
+        category: 'material',
+        catLabel: 'วัสดุ & ดีเทล',
+        title: 'เลือกโทนสี Warm Greige จับคู่ไม้โอ๊คไร้ตาอย่างไรให้ดูแพง',
+        desc: 'เปรียบเทียบเฉดสีทาภายใน ผิวสัมผัสลามิเนตลายไม้ และดีเทลกระจกลอนสำหรับงานบิวต์อิน',
+        youtubeId: 'dQw4w9WgXcQ'
+      }
+    ];
+
+    let videos = JSON.parse(localStorage.getItem('detailier_videos')) || defaultVideos;
+
+    function extractYouTubeID(url) {
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const match = url.match(regExp);
+      return (match && match[2].length === 11) ? match[2] : url;
+    }
+
+    function renderVideos(filter = 'all') {
+      const grid = document.getElementById('video-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? videos : videos.filter(v => v.category === filter);
+
+      filtered.forEach(vid => {
+        const card = `
+          <article class="bg-greige-50 border border-greige-200 rounded-sm overflow-hidden flex flex-col">
+            <div class="aspect-video bg-greige-900">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/${vid.youtubeId}" title="${vid.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-oak font-medium">${vid.catLabel}</span>
+                <h3 class="text-base font-medium text-greige-900 mt-1">${vid.title}</h3>
+                <p class="text-xs text-greige-800/75 font-light leading-relaxed mt-2">${vid.desc}</p>
+              </div>
+              <a href="#contact" class="text-xs font-medium text-greige-900 hover:text-oak pt-2 inline-block">ปรึกษาเรื่องนี้กับ Detailier →</a>
+            </div>
+          </article>
+        `;
+        grid.innerHTML += card;
+      });
+    }
+
+    function filterVideos(category) {
+      document.querySelectorAll('.vid-filter').forEach(btn => {
+        btn.classList.remove('bg-greige-900', 'text-white');
+        btn.classList.add('bg-greige-50', 'text-greige-800');
+      });
+      event.target.classList.remove('bg-greige-50', 'text-greige-800');
+      event.target.classList.add('bg-greige-900', 'text-white');
+      renderVideos(category);
+    }
+
+    function toggleAdminModal() {
+      document.getElementById('admin-modal').classList.toggle('hidden');
+    }
+
+    function addNewVideo() {
+      const title = document.getElementById('new-vid-title').value.trim();
+      const cat = document.getElementById('new-vid-cat').value;
+      const url = document.getElementById('new-vid-url').value.trim();
+      const desc = document.getElementById('new-vid-desc').value.trim();
+
+      if (!title || !url) {
+        alert('กรุณากรอกหัวข้อและลิงก์ YouTube ครับ');
+        return;
+      }
+
+      const catMap = { boq: 'BOQ & งบประมาณ', design: 'Design & Space', material: 'วัสดุ & ดีเทล' };
+      const newVid = {
+        id: Date.now(),
+        category: cat,
+        catLabel: catMap[cat],
+        title: title,
+        desc: desc || 'คลังความรู้และแนวทางการออกแบบจาก Detailier Studio',
+        youtubeId: extractYouTubeID(url)
+      };
+
+      videos.unshift(newVid);
+      localStorage.setItem('detailier_videos', JSON.stringify(videos));
+      renderVideos('all');
+      toggleAdminModal();
+      document.getElementById('new-vid-title').value = '';
+      document.getElementById('new-vid-url').value = '';
+      document.getElementById('new-vid-desc').value = '';
+    }
+
+    // Contact Form Handler (เปิดแอปอีเมลส่งตรงไป contact@detailierstudio.com)
+    function handleInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value;
+      const contact = document.getElementById('cust-contact').value;
+      const service = document.getElementById('cust-service').value;
+      const sqm = document.getElementById('cust-sqm').value || 'ไม่ระบุ';
+      const detail = document.getElementById('cust-detail').value;
+
+      const subject = encodeURIComponent(`[Detailier Inquiry] สนใจบริการ ${service} - คุณ${name}`);
+      const body = encodeURIComponent(
+        `ชื่อลูกค้า: ${name}\nช่องทางติดต่อกลับ: ${contact}\nบริการที่สนใจ: ${service}\nขนาดพื้นที่: ${sqm} ตร.ม.\nรายละเอียดเพิ่มเติม:\n${detail}`
+      );
+
+      window.location.href = `mailto:contact@detailierstudio.com?subject=${subject}&body=${body}`;
+      const feedback = document.getElementById('form-feedback');
+      feedback.textContent = 'กำลังเปิดโปรแกรมส่งอีเมลไปยัง contact@detailierstudio.com...';
+      feedback.classList.remove('hidden');
+    }
+
+    // Initialize
+    renderVideos('all');
+  </script>
+</body>
+</html>
